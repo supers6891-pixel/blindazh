@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "rooms": {
+      "$code": {
+        "meta": { ".read": "auth != null", ".write": "auth != null && !data.exists()" },
+        "players": {
+          ".read": "auth != null",
+          "$uid": { ".write": "auth != null && auth.uid === $uid" }
+        },
+        "claims": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
+            "vote": {
+              "$voter": {
+                ".write": "auth != null && auth.uid === $voter && data.parent().parent().child('task').exists()"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
